@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Edit Produk</title>
+  </head>
+  <body>
+    <div class="container mt-5">
+        <h3>Edit Produk</h3>
+        <form action="/products/edit?id={{ .product.Id }}" method="POST">
+            
+            <div class="mb-3">
+                <label>Nama Produk</label>
+                <input type="text" name="name" class="form-control" value="{{ .product.Name }}" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Kategori</label>
+                <select name="category_id" class="form-control">
+                    <option value="">Pilih Kategori</option>
+                    {{ range .categories }}
+                        <option value="{{ .Id }}" {{ if eq .Id $.product.CategoryId }}selected{{ end }}>
+                            {{ .Name }}
+                        </option>
+                    {{ end }}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label>Stok</label>
+                <input type="number" name="stock" class="form-control" value="{{ .product.Stock }}">
+            </div>
+
+            <div class="mb-3">
+                <label>Deskripsi</label>
+                <textarea name="description" class="form-control">{{ .product.Description }}</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-warning">Update</button>
+            <a href="/products" class="btn btn-secondary">Kembali</a>
+        </form>
+    </div>
+  </body>
+</html>
